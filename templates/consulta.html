@@ -1,0 +1,45 @@
+{% extends 'base.html' %}{% block titulo %}Recomendación{% endblock %}{% block content %}
+<a class="back" href="{{ url_for('asistente') }}">← Nueva consulta</a>
+<div class="top"><div><p class="eyebrow">CONSULTA N.º {{ consulta.id_consulta }} · {{ consulta.fecha }}</p>
+  <h1>Tu recomendación</h1>
+  <p class="quote">“{{ consulta.texto }}”</p></div></div>
+
+<section class="panel entendi">
+  <div class="panel-title">🧠 Así entendí tu mensaje</div>
+  <div class="entendi-grid">
+    <div><span class="lbl">Funciones que pediste</span>
+      {% for f in perfil.funciones %}<span class="chip ok" title="Detectado en: «{{ f.evidencia }}» · confianza {{ (f.confianza*100)|round|int }} %">{{ f.nombre }} <em>«{{ f.evidencia }}»</em></span>
+      {% else %}<span class="chip">No identifiqué funciones concretas</span>{% endfor %}
+      {% for f in perfil.excluidas %}<span class="chip no">Sin: {{ f }}</span>{% endfor %}
+    </div>
+    <div><span class="lbl">Presupuesto</span><b>{{ perfil.presupuesto }}</b></div>
+    <div><span class="lbl">Tamaño</span><b>{{ consulta.tamano_preferido }}</b></div>
+    <div><span class="lbl">Celular</span><b>{{ consulta.compatibilidad }}</b>{% if perfil.para_ninos %}<span class="chip">Para niños</span>{% endif %}</div>
+  </div>
+</section>
+
+<section class="recs">
+{% for r in recs %}
+  <article class="panel rec {{ 'first' if r.posicion == 1 }}">
+    <div class="rec-head">
+      <span class="pos">#{{ r.posicion }}</span>
+      <div class="rec-name"><h2>{{ r.nombre }}</h2>
+        <small>{{ r.categoria }} · {{ r.tamano_mm ~ ' mm' if r.tamano_mm else 'tamaño no indicado' }} · {{ r.tipo_pantalla or 'pantalla no indicada' }}</small></div>
+      <div class="rec-price">{{ r.precio|pesos }}</div>
+    </div>
+    <div class="score"><div class="bar"><i style="width: {{ r.puntaje }}%"></i></div>
+      <b>{{ r.puntaje }}/100</b>
+      {% if not r.faltan %}<span class="badge ok">Coincidencia completa</span>{% else %}<span class="badge warn">Coincidencia parcial</span>{% endif %}
+    </div>
+    <div class="rec-feats">
+      {% for f in r.cumple %}<span class="chip ok">✓ {{ f }}</span>{% endfor %}
+      {% for f in r.faltan %}<span class="chip no">✗ {{ f }}</span>{% endfor %}
+    </div>
+    <ul class="why">{% for l in r.lineas %}<li>{{ l }}</li>{% endfor %}</ul>
+  </article>
+{% else %}
+  <div class="panel empty">Ningún reloj del catálogo se ajusta a tu presupuesto. Prueba ampliándolo un poco.</div>
+{% endfor %}
+</section>
+<p class="note">J-Match solo recomienda relojes y funciones registrados en el catálogo verificado. Precios de referencia en COP.</p>
+{% endblock %}
