@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block titulo %}Historial{% endblock %}{% block content %}
+<div class="top"><div><p class="eyebrow">HISTORIAL DE CONSULTAS</p><h1>Lo que han pedido los compradores</h1>
+<p class="muted">Cada consulta queda guardada con lo que el asistente entendió y lo que recomendó.</p></div>
+<a class="btn" href="{{ url_for('asistente') }}">+ Nueva consulta</a></div>
+<section class="panel"><div class="panel-title">Consultas registradas <span class="counter">{{ items|length }}</span></div>
+<div class="table-wrap"><table><thead><tr><th>N.º</th><th>Fecha</th><th>Consulta</th><th>Funciones detectadas</th><th>Presupuesto</th><th>Mejor opción</th><th></th></tr></thead><tbody>
+{% for q in items %}<tr><td>{{ q.id_consulta }}</td><td class="nowrap">{{ q.fecha }}</td><td class="q">{{ q.texto }}</td>
+<td class="features">{{ q.funciones|join(', ') or '—' }}</td><td class="price">{{ q.presupuesto_max|pesos if q.presupuesto_max else '—' }}</td>
+<td>{% if q.mejor %}<strong>{{ q.mejor }}</strong><small>{{ q.puntaje }}/100 · {{ q.n }} opciones</small>{% else %}—{% endif %}</td>
+<td><a class="btn secondary" href="{{ url_for('ver_consulta', id_consulta=q.id_consulta) }}">Ver</a></td></tr>
+{% else %}<tr><td colspan="7" class="empty">Aún no hay consultas. Haz la primera desde el asistente.</td></tr>{% endfor %}
+</tbody></table></div></section>{% endblock %}
