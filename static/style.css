@@ -1,1 +1,52 @@
 :root{font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#14213d;background:#f5f7fb}*{box-sizing:border-box}body{margin:0}header{background:#111a36;color:white;padding:21px 0}.wrap{max-width:1180px;margin:auto;padding-left:24px;padding-right:24px}.head,.top,.actions,.form-actions{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:27px;font-weight:800;color:white;text-decoration:none;letter-spacing:-1px}.brand span{color:#40d6e8}.tag{font-size:13px;color:#c8d2e6}.top{margin:42px 0 28px;align-items:end}h1{font-size:31px;margin:6px 0 10px}h2{font-size:18px;margin-top:28px}.eyebrow{font-size:11px;letter-spacing:2px;color:#555acb;font-weight:800}.muted{color:#6c7589;margin:0}.btn{display:inline-block;border:0;border-radius:10px;padding:11px 15px;background:#5055d9;color:white;text-decoration:none;font-weight:650;font-size:13px;cursor:pointer;white-space:nowrap}.btn:hover{filter:brightness(.93)}.btn.secondary{background:#e8ebfa;color:#353c81}.btn.danger{background:#fff0f1;color:#b12c41}.panel{background:white;border:1px solid #e2e6f0;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px #1520480a}.panel-title{padding:21px 23px;font-weight:800;border-bottom:1px solid #edf0f5}.counter{background:#edf0ff;border-radius:50px;padding:5px 10px;font-size:12px;color:#5055d9}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th{font-size:12px;color:#7c8599;background:#fbfcff}td,th{padding:15px;border-bottom:1px solid #edf0f5;vertical-align:middle}td{font-size:13px}td small{display:block;color:#8a93a4;margin-top:5px}.price{font-weight:800;white-space:nowrap}.features{min-width:190px;color:#556071}.actions{justify-content:flex-start;gap:7px}.actions form{margin:0}.empty{text-align:center;padding:45px}.form{padding:25px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.fields label{font-size:13px;font-weight:700}.fields input,.fields select,.fields textarea{display:block;width:100%;padding:12px;border:1px solid #d9deea;border-radius:9px;margin-top:8px;font:inherit;background:white;color:#1d2b4c}.fields .wide{grid-column:1/-1}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.check{padding:12px;background:#f6f8fd;border-radius:8px;font-size:13px}.check input{margin-right:10px}.form-actions{justify-content:flex-start;margin-top:25px}.back{display:inline-block;margin-top:30px;text-decoration:none;color:#5055d9;font-size:13px}.alert{padding:13px 18px;margin-top:20px;border-radius:10px;background:#e5f8ed;color:#166534}.alert.error{background:#ffebed;color:#a12d3d}footer{padding-top:45px;padding-bottom:25px;font-size:12px;color:#8790a1}@media(max-width:700px){.top{align-items:start;flex-direction:column}.fields,.checks{grid-template-columns:1fr}.tag{display:none}h1{font-size:25px}}
+
+/* ===== Cortes II y III: asistente ===== */
+.nav{display:flex;gap:6px}
+.nav a{color:#c8d2e6;text-decoration:none;font-size:14px;font-weight:650;padding:9px 14px;border-radius:9px}
+.nav a:hover{background:#ffffff14;color:white}
+.nav a.on{background:#40d6e81f;color:#40d6e8}
+.hero{margin:46px 0 26px}
+.hero h1{font-size:36px;line-height:1.15;letter-spacing:-.5px;margin:8px 0 12px}
+.hero .muted{max-width:760px;font-size:15px;line-height:1.5}
+.ask{margin-top:26px;padding:18px}
+.ask textarea{width:100%;border:0;outline:0;resize:vertical;font:inherit;font-size:18px;color:#14213d;line-height:1.5;min-height:84px}
+.ask-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #edf0f5;padding-top:14px}
+.hint{font-size:12.5px;color:#6c7589}
+.btn.big{font-size:15px;padding:14px 22px}
+.ejemplos{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.mini-title{font-size:12px;font-weight:800;color:#7c8599;margin-right:4px}
+.chip-btn{border:1px solid #dfe3f3;background:white;border-radius:30px;padding:8px 13px;font:inherit;font-size:12.5px;color:#353c81;cursor:pointer;text-align:left;max-width:100%}
+.chip-btn:hover{border-color:#5055d9;background:#f3f4ff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 10px}
+.steps div{background:#fff;border:1px solid #e2e6f0;border-radius:14px;padding:16px 18px}
+.steps b{display:block;color:#5055d9;margin-bottom:6px}
+.steps span{font-size:13px;color:#6c7589}
+.quote{font-size:18px;color:#2a3557;font-style:italic;margin:0;max-width:900px}
+.entendi{margin-bottom:22px}
+.entendi-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:18px;padding:18px 23px}
+.lbl{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7c8599;font-weight:800;margin-bottom:8px}
+.chip{display:inline-block;background:#f0f2fa;color:#353c81;border-radius:30px;padding:6px 11px;font-size:12.5px;margin:0 6px 6px 0}
+.chip em{font-style:normal;color:#7c8599;font-size:11.5px}
+.chip.ok{background:#e5f8ed;color:#166534}
+.chip.no{background:#ffebed;color:#a12d3d}
+.recs{display:grid;gap:16px}
+.rec{padding:20px 23px}
+.rec.first{border:2px solid #5055d9;box-shadow:0 14px 34px #5055d926}
+.rec-head{display:flex;align-items:center;gap:16px}
+.pos{width:44px;height:44px;border-radius:12px;background:#edf0ff;color:#5055d9;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.rec.first .pos{background:#5055d9;color:white}
+.rec-name{flex:1}
+.rec-name h2{margin:0 0 4px;font-size:19px}
+.rec-name small{color:#7c8599}
+.rec-price{font-size:22px;font-weight:800}
+.score{display:flex;align-items:center;gap:12px;margin:16px 0 12px}
+.bar{flex:1;max-width:360px;height:9px;background:#edf0f5;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#5055d9,#40d6e8);border-radius:9px}
+.badge{font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px}
+.badge.ok{background:#e5f8ed;color:#166534}
+.badge.warn{background:#fff6e0;color:#8a5a00}
+.why{margin:10px 0 0;padding-left:20px;color:#3d4763;font-size:14px;line-height:1.65}
+.note{font-size:12px;color:#8790a1;margin-top:18px}
+.q{max-width:340px;color:#2a3557}
+.nowrap{white-space:nowrap}
+@media(max-width:800px){.entendi-grid,.steps{grid-template-columns:1fr}.hero h1{font-size:27px}.nav a{padding:8px}}
