@@ -1,3 +1,10 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J-Match | Catálogo</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
-<body><header><div class="wrap head"><a class="brand" href="{{ url_for('index') }}">J<span>•</span>Match</a><span class="tag">Panel de administración · Corte I</span></div></header><main class="wrap">{% with messages=get_flashed_messages(with_categories=true) %}{% for kind,message in messages %}<div class="alert {{kind}}">{{ message }}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main><footer class="wrap">J-Soft · Nuevas Tecnologías · Proyecto académico</footer></body></html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J-Match | {% block titulo %}Asistente de smartwatches{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><header><div class="wrap head"><a class="brand" href="{{ url_for('asistente') }}">J<span>•</span>Match</a>
+<nav class="nav">
+<a href="{{ url_for('asistente') }}" class="{{ 'on' if request.endpoint in ('asistente','ver_consulta') }}">Asistente</a>
+<a href="{{ url_for('catalogo') }}" class="{{ 'on' if request.endpoint in ('catalogo','new','edit') }}">Catálogo</a>
+<a href="{{ url_for('historial') }}" class="{{ 'on' if request.endpoint == 'historial' }}">Historial</a>
+</nav></div></header>
+<main class="wrap">{% with messages=get_flashed_messages(with_categories=true) %}{% for kind,message in messages %}<div class="alert {{kind}}">{{ message }}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer class="wrap">J-Soft · Jeikly Anderson Torres Castro · Nuevas Tecnologías (SEP149) · Proyecto académico</footer></body></html>
