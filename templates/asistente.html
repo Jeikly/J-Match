@@ -1,0 +1,30 @@
+{% extends 'base.html' %}{% block titulo %}Asistente{% endblock %}{% block content %}
+<section class="hero">
+  <p class="eyebrow">ASISTENTE INTELIGENTE DE SMARTWATCHES</p>
+  <h1>Cuéntame para qué quieres tu reloj<br>y te digo cuál te sirve.</h1>
+  <p class="muted">Escribe como le hablarías a un asesor: qué quieres hacer con el reloj, tu presupuesto y el tamaño de tu muñeca.
+    J-Match analiza tu mensaje y lo compara con {{ total }} modelos verificados.</p>
+  <form method="post" class="ask panel" id="form-consulta">
+    <textarea name="texto" id="texto" rows="3" maxlength="600" required
+      placeholder="Ej.: quiero contestar llamadas y ver WhatsApp, tengo la muñeca delgada y mi presupuesto es de 150 mil">{{ request.form.get('texto','') }}</textarea>
+    <div class="ask-bar">
+      <span class="hint">💡 Puedes escribir con errores: «wasap», «yamadas»… J-Match igual te entiende.</span>
+      <button class="btn big" type="submit" id="buscar">Encontrar mi reloj →</button>
+    </div>
+  </form>
+  <div class="ejemplos">
+    <span class="mini-title">Prueba con un ejemplo:</span>
+    {% for e in ejemplos %}<button type="button" class="chip-btn" data-texto="{{ e }}">{{ e }}</button>{% endfor %}
+  </div>
+</section>
+<section class="steps">
+  <div><b>1 · Entiende</b><span>Detecta funciones, presupuesto, tamaño y compatibilidad en tu mensaje.</span></div>
+  <div><b>2 · Compara</b><span>Puntúa cada reloj del catálogo verificado según lo que pediste.</span></div>
+  <div><b>3 · Explica</b><span>Te dice por qué lo recomienda y qué limitaciones tiene.</span></div>
+</section>
+<script>
+document.querySelectorAll('.chip-btn').forEach(b => b.addEventListener('click', () => {
+  const t = document.getElementById('texto'); t.value = b.dataset.texto; t.focus();
+}));
+</script>
+{% endblock %}
